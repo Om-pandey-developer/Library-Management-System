@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.*?>
+
+<VBox alignment="CENTER" spacing="20.0" styleClass="login-root" stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.university.lms.controller.LoginController">
+    <padding>
+        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0"/>
+    </padding>
+
+    <!-- Branding Header -->
+    <VBox alignment="CENTER" spacing="5" style="-fx-background-color: rgba(255, 255, 255, 0.85); -fx-padding: 20; -fx-background-radius: 10;">
+        <ImageView fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../images/bbau_logo.jpg"/>
+            </image>
+        </ImageView>
+        <Label text="BBAU Library" styleClass="header-text"/>
+        <Label text="Management System" style="-fx-font-size: 16px; -fx-text-fill: #555555;"/>
+    </VBox>
+
+    <VBox spacing="10" maxWidth="300" style="-fx-background-color: rgba(255, 255, 255, 0.85); -fx-padding: 20; -fx-background-radius: 10;">
+        <Label text="Username:"/>
+        <TextField fx:id="usernameField" promptText="Enter your username"/>
+        
+        <Label text="Password:"/>
+        <PasswordField fx:id="passwordField" promptText="Enter your password"/>
+        
+        <Label fx:id="errorLabel" textFill="red" visible="false"/>
+        
+        <Button text="Login" styleClass="accent" maxWidth="Infinity" onAction="#handleLogin"/>
+    </VBox>
+</VBox>

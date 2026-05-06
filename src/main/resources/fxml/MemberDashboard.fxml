@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+
+<BorderPane stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.university.lms.controller.MemberDashboardController">
+    <!-- Navbar -->
+    <top>
+        <HBox styleClass="navbar" spacing="20" alignment="CENTER_LEFT">
+            <Label text="BBAU Student Portal"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="welcomeLabel" textFill="white"/>
+            <Button text="Logout" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+            </padding>
+            <Label text="Library Catalog" styleClass="header-text"/>
+            
+            <HBox spacing="10">
+                <TextField fx:id="searchField" promptText="Search by title..." HBox.hgrow="ALWAYS"/>
+                <Button text="Search" styleClass="accent" onAction="#handleSearch"/>
+            </HBox>
+
+            <TableView fx:id="bookTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn text="Title" prefWidth="300">
+                        <cellValueFactory><PropertyValueFactory property="title"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Author" prefWidth="250">
+                        <cellValueFactory><PropertyValueFactory property="author"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Available Copies" prefWidth="120">
+                        <cellValueFactory><PropertyValueFactory property="availableCopies"/></cellValueFactory>
+                    </TableColumn>
+                </columns>
+            </TableView>
+
+            <HBox spacing="10">
+                <Button text="Issue Selected Book" styleClass="accent" onAction="#handleIssueBook"/>
+                <Label fx:id="statusLabel"/>
+            </HBox>
+
+            <Separator/>
+
+            <Label text="My Active Loans" styleClass="header-text"/>
+            
+            <TableView fx:id="loanTable" prefHeight="200">
+                <columns>
+                    <TableColumn text="Issue Date" prefWidth="150">
+                        <cellValueFactory><PropertyValueFactory property="issueDate"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Due Date" prefWidth="150">
+                        <cellValueFactory><PropertyValueFactory property="dueDate"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Status" prefWidth="150">
+                        <cellValueFactory><PropertyValueFactory property="status"/></cellValueFactory>
+                    </TableColumn>
+                </columns>
+            </TableView>
+
+            <HBox spacing="10">
+                <Button text="Return Selected Book" onAction="#handleReturnBook"/>
+                <Label fx:id="fineLabel" textFill="red"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

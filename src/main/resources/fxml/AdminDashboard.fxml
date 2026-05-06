@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+
+<BorderPane stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.university.lms.controller.AdminDashboardController">
+    <!-- Navbar -->
+    <top>
+        <HBox styleClass="navbar" spacing="20" alignment="CENTER_LEFT">
+            <Label text="BBAU Admin Portal"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Logout" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+            </padding>
+            <Label text="Book Inventory Management" styleClass="header-text"/>
+            
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="isbnField" promptText="ISBN"/>
+                <TextField fx:id="titleField" promptText="Title"/>
+                <TextField fx:id="authorField" promptText="Author"/>
+                <TextField fx:id="priceField" promptText="Price"/>
+                <TextField fx:id="copiesField" promptText="Copies"/>
+                <Button text="Add Book" styleClass="accent" onAction="#handleAddBook"/>
+            </HBox>
+            
+            <Label fx:id="statusLabel" textFill="green"/>
+
+            <TableView fx:id="bookTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn text="ISBN" prefWidth="120">
+                        <cellValueFactory><PropertyValueFactory property="isbn"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Title" prefWidth="250">
+                        <cellValueFactory><PropertyValueFactory property="title"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Author" prefWidth="200">
+                        <cellValueFactory><PropertyValueFactory property="author"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Price" prefWidth="80">
+                        <cellValueFactory><PropertyValueFactory property="price"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Available" prefWidth="80">
+                        <cellValueFactory><PropertyValueFactory property="availableCopies"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Total" prefWidth="80">
+                        <cellValueFactory><PropertyValueFactory property="totalCopies"/></cellValueFactory>
+                    </TableColumn>
+                </columns>
+            </TableView>
+
+            <HBox spacing="10">
+                <Button text="Delete Selected" onAction="#handleDeleteBook" style="-fx-background-color: #d9534f; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
